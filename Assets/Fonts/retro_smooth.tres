@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3]
+[resource]
+font_names = PackedStringArray("Bahnschrift", "Arial", "sans-serif")
+font_weight = 700
+font_stretch = 87

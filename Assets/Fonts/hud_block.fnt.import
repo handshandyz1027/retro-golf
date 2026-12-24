@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://txewtlyx4021"
+path="res://.godot/imported/hud_block.fnt-ee23a9719843f7f41d9f8e9dcd7b2b3f.fontdata"
+
+[deps]
+
+source_file="res://Assets/Fonts/hud_block.fnt"
+dest_files=["res://.godot/imported/hud_block.fnt-ee23a9719843f7f41d9f8e9dcd7b2b3f.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
