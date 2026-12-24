@@ -1,0 +1,53 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_STATUS: stable
+  EXPORT_NAME: iOS
+  PROJECT_PATH: .
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Download Godot and Export Templates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GODOT_VERSION}-${GODOT_STATUS}"
+          gh release download "$TAG" --repo godotengine/godot -p "Godot_v${TAG}_macos.universal.zip" -p "Godot_v${TAG}_export_templates.tpz"
+          unzip -q "Godot_v${TAG}_macos.universal.zip"
+          mv Godot.app /Applications/
+          mkdir -p "$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}"
+          unzip -q "Godot_v${TAG}_export_templates.tpz"
+          mv templates/* "$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}/"
+
+      - name: Export Xcode Project from Godot
+        run: |
+          mkdir -p build/ios
+          /Applications/Godot.app/Contents/MacOS/Godot --headless --path "$PROJECT_PATH" --export-debug "$EXPORT_NAME" build/ios/game.xcodeproj
+
+      - name: Build Unsigned IPA
+        run: |
+          cd build/ios
+          xcodebuild -project game.xcodeproj -scheme game -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -r build/Debug-iphoneos/game.app Payload/
+          zip -qr game-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-ipa
+          path: build/ios/game-unsigned.ipa
