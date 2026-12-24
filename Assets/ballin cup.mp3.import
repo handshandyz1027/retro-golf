@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cq24ab6xwthau"
+path="res://.godot/imported/ballin cup.mp3-b5f9dc5d26139f62f2e94200fd4d95cc.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/ballin cup.mp3"
+dest_files=["res://.godot/imported/ballin cup.mp3-b5f9dc5d26139f62f2e94200fd4d95cc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

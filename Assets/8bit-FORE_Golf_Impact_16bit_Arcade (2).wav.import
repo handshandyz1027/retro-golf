@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://clcl6pi8pc338"
+path="res://.godot/imported/8bit-FORE_Golf_Impact_16bit_Arcade (2).wav-f7f82813dc684f118ca61a44d7665db9.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/8bit-FORE_Golf_Impact_16bit_Arcade (2).wav"
+dest_files=["res://.godot/imported/8bit-FORE_Golf_Impact_16bit_Arcade (2).wav-f7f82813dc684f118ca61a44d7665db9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
