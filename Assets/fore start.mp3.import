@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://oi0jf8m6dj2r"
+path="res://.godot/imported/fore start.mp3-cf5b85e20916142057eb67757a332ef6.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/fore start.mp3"
+dest_files=["res://.godot/imported/fore start.mp3-cf5b85e20916142057eb67757a332ef6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
