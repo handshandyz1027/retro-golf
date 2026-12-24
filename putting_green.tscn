@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://m2r2si0etok2"]
+
+[ext_resource type="Script" uid="uid://cmq7f53en7u4u" path="res://Scripts/putting_green_graphics.gd" id="1_kmlqm"]
+[ext_resource type="Script" uid="uid://bild6vq7mom5h" path="res://Scripts/putting_green.gd" id="1_sxju8"]
+[ext_resource type="Script" uid="uid://boar70s60ew48" path="res://Scripts/putting_ball.gd" id="2_vandn"]
+[ext_resource type="Script" uid="uid://bbk3ta5lfmeum" path="res://Scripts/putting_aim.gd" id="3_vandn"]
+[ext_resource type="Script" uid="uid://bmb32simkk7a0" path="res://Scripts/putting_power_meter.gd" id="4_e11cl"]
+[ext_resource type="PackedScene" uid="uid://de0otx0dcythx" path="res://hit_button.tscn" id="5_c6epp"]
+[ext_resource type="Script" uid="uid://banktvus6luq0" path="res://Scripts/scorecard_popup.gd" id="9_dcdrh"]
+[ext_resource type="AudioStream" uid="uid://dqoqwdajkkh1d" path="res://Assets/Sounds/putt7.mp3" id="10_nqij6"]
+[ext_resource type="AudioStream" uid="uid://cq24ab6xwthau" path="res://Assets/Sounds/ballin cup.mp3" id="11_5fwot"]
+[ext_resource type="PackedScene" uid="uid://d4n32wduqwmhw" path="res://pause_menu.tscn" id="pause_menu_shared"]
+
+[node name="PuttingGreen" type="Node2D" unique_id=1314647607]
+script = ExtResource("1_sxju8")
+
+[node name="GreenGraphics" type="Node2D" parent="." unique_id=231094891]
+script = ExtResource("1_kmlqm")
+
+[node name="PuttingBall" type="Node2D" parent="." unique_id=1974858038]
+script = ExtResource("2_vandn")
+break_strength_multiplier = 1.55
+
+[node name="PuttingAim" type="Node2D" parent="." unique_id=2134662904]
+script = ExtResource("3_vandn")
+
+[node name="PuttingUI" type="CanvasLayer" parent="." unique_id=1424774509]
+
+[node name="PuttingPowerMeter" type="Control" parent="PuttingUI" unique_id=710689227]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_e11cl")
+power_meter_speed = 2.6
+accuracy_meter_speed = 2.6
+
+[node name="PuttButton" parent="." unique_id=1272075118 instance=ExtResource("5_c6epp")]
+offset_left = 290.0
+offset_top = 550.0
+offset_right = 344.0
+offset_bottom = 604.0
+text = "PUTT"
+
+[node name="ScoreUI" type="CanvasLayer" parent="." unique_id=1945710612]
+
+[node name="ScoreLabel" type="Label" parent="ScoreUI" unique_id=1769695598]
+visible = false
+offset_left = 30.0
+offset_top = 255.0
+offset_right = 330.0
+offset_bottom = 365.0
+theme_override_colors/font_color = Color(1, 0.8392157, 0.3529412, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScorecardPopup" type="CanvasLayer" parent="." unique_id=803582039]
+script = ExtResource("9_dcdrh")
+
+[node name="Puttersound" type="AudioStreamPlayer" parent="." unique_id=1315397570]
+stream = ExtResource("10_nqij6")
+
+[node name="CupSound" type="AudioStreamPlayer" parent="." unique_id=1550789253]
+stream = ExtResource("11_5fwot")
+
+[node name="PauseMenu" parent="." unique_id=228464838 instance=ExtResource("pause_menu_shared")]
+add_menu_button = true
+
+[connection signal="pressed" from="PuttButton" to="." method="_on_putt_button_pressed"]

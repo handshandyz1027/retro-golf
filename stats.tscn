@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://4mu4ohvalorw"]
+
+[ext_resource type="Script" uid="uid://brcxhkgsbfqps" path="res://Scripts/stats_screen.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cll7vovwlyiyh" path="res://Assets/Sounds/back_004.wav" id="2_74t8q"]
+
+[node name="Stats" type="Control" unique_id=1031025193]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="BackButtonSound" type="AudioStreamPlayer" parent="." unique_id=833033031]
+stream = ExtResource("2_74t8q")
+volume_db = -12.0

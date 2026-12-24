@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cppf2n7ddwvv7"]
+
+[sub_resource type="GDScript" id="GDScript_33ytn"]
+script/source = "
+extends Node2D
+
+@export_group(\"Wind Settings\")
+@export_range(1.0, 20.0, 1.0) var wind_speed_mph: float = 8.0
+@export_range(0.0, 359.0, 1.0) var wind_direction_degrees: float = 45.0
+
+@onready var wind_arrow: Node2D = $WindArrow
+@onready var wind_label: Label = $WindLabel
+
+
+func _ready() -> void:
+	update_wind_display()
+
+
+func update_wind_display() -> void:
+	wind_arrow.rotation_degrees = wind_direction_degrees
+	wind_label.text = str(int(wind_speed_mph)) + \" MPH\"
+"
+
+[node name="Node" type="Node" unique_id=528820798]
+script = SubResource("GDScript_33ytn")

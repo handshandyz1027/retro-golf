@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Holes/Lakeside Links/Hole 4/Heron Point.png" id="1_art"]
+[ext_resource type="Script" path="res://Scripts/course_graphics.gd" id="2_graphics"]
+
+[node name="CourseGraphics" type="Node2D"]
+script = ExtResource("2_graphics")
+
+[node name="Tee" type="Marker2D" parent="."]
+position = Vector2(238.34254143646407, 534.9005524861878)
+
+[node name="Cup" type="Marker2D" parent="."]
+position = Vector2(63.646408839779006, 159.32044198895028)
+
+[node name="CourseMatte" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(0, 0, 360, 0, 360, 640, 0, 640)
+color = Color(0.06, 0.17, 0.10, 1)
+
+[node name="CourseBackground" type="Sprite2D" parent="."]
+modulate = Color(0.96, 0.945, 1, 1)
+z_index = -10
+texture_filter = 1
+position = Vector2(0, 97)
+scale = Vector2(0.3314917127071823, 0.3314917127071823)
+texture = ExtResource("1_art")
+centered = false
+
+[node name="SurfaceRegion" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, 97)
+scale = Vector2(0.3314917127071823, 0.3314917127071823)
+
+[node name="Green" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(83, 193, 93, 169, 115, 146, 141, 128, 170, 120, 209, 117, 249, 124, 277, 138, 295, 160, 296, 185, 285, 208, 265, 230, 228, 249, 198, 256, 153, 256, 121, 245, 97, 229, 83, 212)
+
+[node name="Bunker1" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(261, 254, 271, 241, 295, 229, 309, 207, 320, 196, 343, 198, 354, 212, 354, 230, 342, 248, 321, 259, 293, 267, 268, 266)
+
+[node name="Bunker2" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(802, 206, 810, 188, 834, 173, 858, 170, 881, 182, 903, 211, 931, 218, 952, 233, 956, 248, 936, 270, 909, 281, 876, 282, 854, 267, 847, 243, 813, 226)
+
+[node name="Bunker3" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(855, 354, 870, 336, 902, 321, 929, 315, 947, 324, 947, 343, 931, 361, 901, 375, 867, 377, 856, 368)
+
+[node name="Water1" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(0, 288, 28, 298, 61, 342, 148, 350, 166, 366, 180, 403, 201, 419, 271, 431, 300, 447, 380, 443, 430, 450, 468, 466, 488, 493, 477, 529, 485, 556, 509, 570, 568, 580, 594, 599, 611, 635, 612, 662, 597, 700, 561, 731, 519, 768, 460, 795, 420, 868, 398, 903, 351, 929, 302, 976, 242, 994, 160, 1001, 116, 1044, 71, 1058, 0, 1061)
+
+[node name="Fairway" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(144, 256, 293, 188, 356, 194, 421, 208, 492, 207, 633, 190, 688, 194, 742, 210, 785, 238, 809, 266, 822, 308, 823, 362, 833, 396, 862, 445, 917, 508, 948, 559, 970, 620, 979, 674, 979, 734, 965, 796, 936, 861, 879, 966, 842, 1059, 806, 1189, 779, 1291, 654, 1291, 624, 1218, 599, 1123, 600, 1033, 612, 974, 653, 870, 682, 792, 699, 718, 693, 642, 678, 564, 650, 503, 608, 441, 558, 395, 505, 366, 446, 347, 355, 332, 252, 320, 197, 300, 155, 274)
+
+[node name="TeeBox" type="Polygon2D" parent="SurfaceRegion"]
+polygon = PackedVector2Array(608, 1314, 626, 1287, 803, 1287, 828, 1306, 828, 1353, 813, 1365, 623, 1365, 608, 1354)
+
+[node name="ObstacleRegions" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, 97)
+scale = Vector2(0.3314917127071823, 0.3314917127071823)
+
+[node name="Tree1" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(63, 30, 90, 69, 83, 71, 98, 91, 92, 92, 106, 116, 96, 128, 73, 123, 73, 148, 53, 148, 53, 123, 30, 128, 20, 116, 34, 92, 28, 91, 36, 69)
+
+[node name="Tree2" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(119, 7, 142, 41, 136, 43, 150, 60, 144, 61, 157, 82, 148, 93, 128, 88, 128, 110, 110, 110, 110, 88, 90, 93, 81, 82, 94, 61, 88, 60, 96, 41)
+
+[node name="Tree3" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(430, 42, 456, 79, 449, 81, 464, 100, 458, 102, 471, 124, 462, 136, 440, 131, 440, 155, 420, 155, 420, 131, 398, 136, 389, 124, 402, 102, 396, 100, 404, 79)
+
+[node name="Tree4" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(545, 8, 569, 43, 563, 45, 577, 63, 571, 64, 584, 86, 575, 97, 554, 92, 554, 115, 536, 115, 536, 92, 515, 97, 506, 86, 519, 64, 513, 63, 521, 43)
+
+[node name="Tree5" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(610, 13, 632, 44, 626, 46, 639, 62, 634, 64, 645, 83, 637, 93, 618, 89, 618, 109, 602, 109, 602, 89, 583, 93, 575, 83, 586, 64, 581, 62, 588, 44)
+
+[node name="Tree6" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(681, 26, 707, 63, 700, 66, 715, 85, 709, 86, 723, 109, 713, 121, 691, 116, 691, 140, 671, 140, 671, 116, 649, 121, 639, 109, 653, 86, 647, 85, 655, 63)
+
+[node name="Tree7" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(779, 17, 809, 61, 801, 63, 819, 86, 812, 88, 828, 114, 817, 129, 791, 122, 791, 151, 767, 151, 767, 122, 741, 129, 730, 114, 746, 88, 739, 86, 749, 61)
+
+[node name="Tree8" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(1028, 77, 1058, 121, 1050, 123, 1068, 146, 1061, 148, 1077, 174, 1066, 189, 1040, 182, 1040, 211, 1016, 211, 1016, 182, 990, 189, 979, 174, 995, 148, 988, 146, 998, 121)
+
+[node name="Tree9" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(1034, 215, 1063, 256, 1055, 259, 1072, 280, 1065, 281, 1080, 307, 1069, 320, 1045, 314, 1045, 341, 1023, 341, 1023, 314, 999, 320, 988, 307, 1003, 281, 996, 280, 1005, 256)
+
+[node name="Tree10" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(1031, 410, 1060, 452, 1052, 454, 1069, 476, 1063, 477, 1078, 503, 1067, 517, 1042, 511, 1042, 538, 1020, 538, 1020, 511, 995, 517, 984, 503, 999, 477, 993, 476, 1002, 452)
+
+[node name="Tree11" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(1046, 685, 1075, 727, 1068, 730, 1085, 751, 1078, 753, 1093, 779, 1082, 793, 1057, 786, 1057, 814, 1035, 814, 1035, 786, 1010, 793, 999, 779, 1014, 753, 1007, 751, 1017, 727)
+
+[node name="Tree12" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(981, 889, 1011, 933, 1003, 935, 1021, 958, 1014, 960, 1030, 986, 1019, 1001, 993, 994, 993, 1023, 969, 1023, 969, 994, 943, 1001, 932, 986, 948, 960, 941, 958, 951, 933)
+
+[node name="Tree13" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(1038, 947, 1066, 988, 1059, 990, 1075, 1011, 1069, 1012, 1083, 1037, 1073, 1050, 1049, 1045, 1049, 1071, 1027, 1071, 1027, 1045, 1003, 1050, 993, 1037, 1007, 1012, 1001, 1011, 1010, 988)
+
+[node name="Tree14" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(1021, 1110, 1053, 1156, 1044, 1159, 1063, 1182, 1056, 1184, 1072, 1212, 1060, 1227, 1033, 1220, 1033, 1250, 1009, 1250, 1009, 1220, 982, 1227, 970, 1212, 986, 1184, 979, 1182, 989, 1156)
+
+[node name="Tree15" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(949, 1185, 982, 1232, 973, 1235, 993, 1259, 985, 1261, 1002, 1290, 990, 1306, 962, 1299, 962, 1330, 936, 1330, 936, 1299, 908, 1306, 896, 1290, 913, 1261, 906, 1259, 916, 1232)
+
+[node name="Tree16" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(389, 982, 421, 1028, 412, 1031, 431, 1054, 424, 1056, 440, 1084, 428, 1099, 401, 1092, 401, 1122, 377, 1122, 377, 1092, 350, 1099, 338, 1084, 354, 1056, 347, 1054, 357, 1028)
+
+[node name="Tree17" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(454, 1018, 487, 1065, 478, 1068, 498, 1092, 490, 1094, 507, 1123, 495, 1139, 467, 1132, 467, 1163, 441, 1163, 441, 1132, 413, 1139, 401, 1123, 418, 1094, 411, 1092, 421, 1065)
+
+[node name="Tree18" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(71, 1100, 104, 1147, 95, 1150, 114, 1174, 107, 1176, 124, 1205, 111, 1220, 83, 1213, 83, 1244, 59, 1244, 59, 1213, 31, 1220, 18, 1205, 35, 1176, 28, 1174, 38, 1147)
+
+[node name="Tree19" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(148, 1172, 183, 1223, 174, 1226, 195, 1252, 186, 1254, 205, 1285, 192, 1302, 162, 1295, 162, 1328, 134, 1328, 134, 1295, 104, 1302, 91, 1285, 110, 1254, 101, 1252, 113, 1223)
+
+[node name="Tree20" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(325, 1229, 358, 1277, 349, 1280, 369, 1304, 361, 1306, 379, 1335, 366, 1351, 338, 1344, 338, 1375, 312, 1375, 312, 1344, 284, 1351, 271, 1335, 289, 1306, 281, 1304, 292, 1277)
+
+[node name="Tree21" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(390, 1194, 423, 1241, 414, 1244, 433, 1268, 426, 1270, 443, 1299, 430, 1314, 402, 1307, 402, 1338, 378, 1338, 378, 1307, 350, 1314, 337, 1299, 354, 1270, 347, 1268, 357, 1241)
+
+[node name="Tree22" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(403, 849, 408, 824, 433, 802, 454, 774, 505, 760, 533, 769, 548, 800, 574, 823, 575, 850, 560, 868, 507, 865, 508, 916, 480, 916, 478, 880, 449, 866, 423, 867)
+
+[node name="Rock1" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(64, 317, 102, 290, 124, 298, 146, 339, 116, 344, 62, 331)
+
+[node name="Rock2" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(490, 543, 520, 515, 553, 518, 582, 547, 575, 565, 497, 561)
+
+[node name="Rock3" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(551, 731, 581, 711, 604, 718, 626, 742, 619, 754, 554, 747)
+
+[node name="Rock4" type="Polygon2D" parent="ObstacleRegions"]
+polygon = PackedVector2Array(139, 1020, 169, 994, 196, 1001, 227, 1030, 217, 1047, 147, 1032)

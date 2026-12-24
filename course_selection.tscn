@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://cokl62rwfwk6h"]
+
+[ext_resource type="Script" uid="uid://4we37xrr7f4e" path="res://course_selection.gd" id="1_vfjh1"]
+[ext_resource type="Texture2D" uid="uid://cjbbjqjsdrxbc" path="res://Assets/Pixel Golf Fairway with Palm Fronds.png" id="2_2c3sa"]
+[ext_resource type="Script" uid="uid://l84rtlo1t20i" path="res://course_scroll.gd" id="3_ghu00"]
+[ext_resource type="AudioStream" uid="uid://dldtiu38fk2yl" path="res://Assets/Sounds/select_007.wav" id="7_2c3sa"]
+[ext_resource type="AudioStream" uid="uid://d0x3j31evkv3c" path="res://Assets/Sounds/error_008.wav" id="8_2aqy6"]
+[ext_resource type="AudioStream" uid="uid://oi0jf8m6dj2r" path="res://Assets/Sounds/fore start.mp3" id="15_2c3sa"]
+[ext_resource type="AudioStream" uid="uid://dk8e0rrgdxhcn" path="res://Assets/Sounds/bong_001.wav" id="18_2c3sa"]
+[ext_resource type="Texture2D" uid="uid://bsmm1u3f3nbel" path="res://Assets/Retro Pixel Golf Emblem.png" id="18_udlyt"]
+[ext_resource type="Script" uid="uid://bd7aros2548a6" path="res://Scripts/course_card.gd" id="course_card"]
+[ext_resource type="Script" uid="uid://bno1ca4c7b8xk" path="res://Scripts/music_icon_button.gd" id="music_icon"]
+[ext_resource type="Script" uid="uid://dfxtpssjafe1g" path="res://retro_button.gd" id="retro_press"]
+[ext_resource type="Theme" uid="uid://bv6heljf5f5lf" path="res://retro_menu_theme.tres" id="retro_theme"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_16rxe"]
+
+[node name="CourseSelection" type="Control" unique_id=834224488]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("retro_theme")
+script = ExtResource("1_vfjh1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1896925760]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 640.0
+mouse_filter = 2
+texture = ExtResource("2_2c3sa")
+expand_mode = 1
+
+[node name="CourseScroll" type="ScrollContainer" parent="." unique_id=1540253857]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 336.0
+offset_bottom = 500.0
+mouse_filter = 0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+scroll_deadzone = 6
+script = ExtResource("3_ghu00")
+
+[node name="CourseList" type="VBoxContainer" parent="CourseScroll" unique_id=411816237]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="LakesideLinksButton" type="Button" parent="CourseScroll/CourseList" unique_id=50520961]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="LakesideLinksButton2" type="Button" parent="CourseScroll/CourseList" unique_id=551975632]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="LakesideLinksButton3" type="Button" parent="CourseScroll/CourseList" unique_id=648918293]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="LakesideLinksButton4" type="Button" parent="CourseScroll/CourseList" unique_id=1544161548]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="LakesideLinksButton5" type="Button" parent="CourseScroll/CourseList" unique_id=593015278]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="LakesideLinksButton6" type="Button" parent="CourseScroll/CourseList" unique_id=1210186957]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="LakesideLinksButton7" type="Button" parent="CourseScroll/CourseList" unique_id=2133660502]
+custom_minimum_size = Vector2(312, 88)
+layout_mode = 2
+mouse_filter = 1
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_16rxe")
+script = ExtResource("course_card")
+
+[node name="ScrollTickSound" type="AudioStreamPlayer" parent="CourseScroll" unique_id=605125277]
+stream = ExtResource("7_2c3sa")
+volume_db = -15.0
+
+[node name="PlayCourseButton" type="Button" parent="." unique_id=2139589492]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 520.0
+offset_right = 276.0
+offset_bottom = 560.0
+text = "PLAY COURSE"
+script = ExtResource("retro_press")
+
+[node name="BackButton" type="Button" parent="." unique_id=1730166370]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 580.0
+offset_right = 250.0
+offset_bottom = 616.0
+text = "BACK"
+script = ExtResource("retro_press")
+
+[node name="BackSound" type="AudioStreamPlayer" parent="." unique_id=1318354128]
+stream = ExtResource("8_2aqy6")
+volume_db = -6.0
+
+[node name="PlaySound" type="AudioStreamPlayer" parent="." unique_id=2031183617]
+stream = ExtResource("15_2c3sa")
+volume_db = -2.0
+pitch_scale = 0.83
+
+[node name="MusicToggleButton" type="Button" parent="." unique_id=928222247]
+z_index = 10
+layout_mode = 0
+offset_left = 312.0
+offset_top = 596.0
+offset_right = 348.0
+offset_bottom = 632.0
+tooltip_text = "Music ON"
+toggle_mode = true
+script = ExtResource("music_icon")
+
+[node name="MusicToggleSound" type="AudioStreamPlayer" parent="." unique_id=1448533964]
+stream = ExtResource("7_2c3sa")
+volume_db = -12.0
+
+[node name="CourseSelectSound" type="AudioStreamPlayer" parent="." unique_id=887388362]
+stream = ExtResource("18_2c3sa")
+volume_db = -8.0
+
+[node name="RetroPixelGolfEmblem" type="Sprite2D" parent="." unique_id=1983892808]
+z_index = 10
+position = Vector2(180, 92)
+scale = Vector2(0.1879128, 0.18409579)
+texture = ExtResource("18_udlyt")
+
+[node name="CourseHeading" type="Label" parent="." unique_id=1309891077]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 178.0
+offset_right = 336.0
+offset_bottom = 198.0
+theme_override_font_sizes/font_size = 12
+text = "SELECT COURSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton" to="." method="_on_lakeside_links_button_pressed"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton" to="." method="_on_course_selected"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton2" to="." method="_on_course_selected"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton3" to="." method="_on_course_selected"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton4" to="." method="_on_course_selected"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton5" to="." method="_on_course_selected"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton6" to="." method="_on_course_selected"]
+[connection signal="pressed" from="CourseScroll/CourseList/LakesideLinksButton7" to="." method="_on_course_selected"]
+[connection signal="button_down" from="PlayCourseButton" to="." method="_on_play_course_button_button_down"]
+[connection signal="pressed" from="PlayCourseButton" to="." method="_on_play_course_button_pressed"]
+[connection signal="button_down" from="BackButton" to="." method="_on_back_button_button_down"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="button_down" from="MusicToggleButton" to="." method="_on_music_toggle_button_button_down"]
+[connection signal="toggled" from="MusicToggleButton" to="." method="_on_music_toggle_button_toggled"]

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://de0otx0dcythx"]
+
+[ext_resource type="Theme" path="res://retro_menu_theme.tres" id="1_theme"]
+[ext_resource type="Font" path="res://Assets/Fonts/retro_smooth.tres" id="3_font"]
+[ext_resource type="Script" path="res://retro_button.gd" id="2_press"]
+
+[sub_resource type="StyleBoxFlat" id="Normal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0902, 0.2392, 0.1529, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_left = 27
+corner_radius_bottom_right = 27
+corner_detail = 5
+anti_aliasing = false
+shadow_color = Color(0.0196, 0.0706, 0.0431, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.075, 0.22, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_left = 27
+corner_radius_bottom_right = 27
+corner_detail = 5
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_left = 27
+corner_radius_bottom_right = 27
+corner_detail = 5
+anti_aliasing = false
+
+[node name="HitButton" type="Button" unique_id=1272075118]
+offset_right = 54.0
+offset_bottom = 54.0
+theme = ExtResource("1_theme")
+theme_override_font_sizes/font_size = 21
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_styles/normal = SubResource("Normal")
+theme_override_styles/hover = SubResource("Normal")
+theme_override_styles/pressed = SubResource("Pressed")
+theme_override_styles/hover_pressed = SubResource("Pressed")
+theme_override_styles/focus = SubResource("Focus")
+text = "HIT"
+script = ExtResource("2_press")

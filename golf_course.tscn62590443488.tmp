@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://dd7bmsf5n6tiw"]
+
+[ext_resource type="Script" uid="uid://bbgl4t3ebso72" path="res://Scripts/golf_course.gd" id="1_0a2o2"]
+[ext_resource type="Script" uid="uid://c5ao7fdwxrjv6" path="res://scripts/course_graphics.gd" id="1_1vygk"]
+[ext_resource type="Script" uid="uid://cxrcphb0g4fx" path="res://scripts/golf_ball.gd" id="2_brco3"]
+[ext_resource type="Script" uid="uid://cly2k7dtkb3vt" path="res://scripts/aim_system.gd" id="3_xn2mi"]
+[ext_resource type="Script" uid="uid://cjb7q68kxgkkf" path="res://scripts/shot_meters.gd" id="4_50l04"]
+[ext_resource type="Script" uid="uid://db01slvehdvv8" path="res://Scripts/club_selector.gd" id="5_s46gc"]
+[ext_resource type="PackedScene" uid="uid://de0otx0dcythx" path="res://hit_button.tscn" id="7_57pwf"]
+[ext_resource type="Script" uid="uid://bvbn4ybncgrxl" path="res://wind_gauge.gd" id="8_flye8"]
+[ext_resource type="Texture2D" uid="uid://d80k4yrep4tu" path="res://Assets/wind_arrow_310.png" id="9_hyxti"]
+
+[node name="GolfCourse" type="Node2D" unique_id=640786410]
+script = ExtResource("1_0a2o2")
+green_center = Vector2(165, 130)
+green_radius = 60.0
+
+[node name="CourseGraphics" type="Node2D" parent="." unique_id=1025953843]
+script = ExtResource("1_1vygk")
+
+[node name="GolfBall" type="Node2D" parent="." unique_id=174360805]
+script = ExtResource("2_brco3")
+cup_capture_radius = null
+green_bounce_pixels = null
+fairway_bounce_pixels = null
+green_roll_pixels = null
+fairway_roll_pixels = null
+bounce_duration = null
+roll_duration = null
+perfect_power_low = null
+perfect_power_high = null
+chunk_threshold = null
+maximum_overhit_multiplier = null
+minimum_thin_multiplier = null
+crushed_distance_multiplier = null
+chunked_distance_multiplier = null
+skulled_distance_multiplier = null
+duffed_distance_multiplier = null
+normal_first_bounce = null
+normal_second_bounce = null
+normal_roll_speed = null
+roll_friction = null
+maximum_ball_scale = null
+flight_height_visual_multiplier = null
+minimum_shadow_scale = null
+low_loft_angle = null
+high_loft_angle = null
+low_trajectory_height = null
+high_trajectory_height = null
+low_trajectory_ball_scale = null
+high_trajectory_ball_scale = null
+maximum_curve_pixels = null
+curve_strength = null
+wind_distance_effect = null
+wind_sideways_effect = null
+wind_loft_multiplier = null
+
+[node name="AimSystem" type="Node2D" parent="." unique_id=201012899]
+script = ExtResource("3_xn2mi")
+
+[node name="ShotUI" type="CanvasLayer" parent="." unique_id=1770910723]
+
+[node name="ShotMeters" type="Control" parent="ShotUI" unique_id=2112619934]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_50l04")
+power_meter_speed = 50.0
+accuracy_meter_speed = 50.0
+
+[node name="ClubSelector" type="Control" parent="ShotUI" unique_id=51721321]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_s46gc")
+
+[node name="HitButton" parent="." unique_id=1272075118 instance=ExtResource("7_57pwf")]
+offset_left = 280.0
+offset_top = 540.0
+offset_right = 344.0
+offset_bottom = 604.0
+ignore_texture_size = true
+
+[node name="PenaltyUI" type="CanvasLayer" parent="." unique_id=930696618]
+
+[node name="PenaltyLabel" type="Label" parent="PenaltyUI" unique_id=1586598550]
+visible = false
+offset_left = 40.0
+offset_top = 265.0
+offset_right = 320.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreUI" type="CanvasLayer" parent="." unique_id=1782354076]
+
+[node name="ScoreLabel" type="Label" parent="ScoreUI" unique_id=988880457]
+visible = false
+offset_left = 30.0
+offset_top = 255.0
+offset_right = 330.0
+offset_bottom = 365.0
+theme_override_colors/font_color = Color(1, 0.8392157, 0.3529412, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WindGauge" type="Node2D" parent="." unique_id=1205459360]
+position = Vector2(315, 65)
+script = ExtResource("8_flye8")
+
+[node name="WindLabel" type="Label" parent="WindGauge" unique_id=1787111129]
+offset_left = -24.0
+offset_top = -44.0
+offset_right = 24.0
+offset_bottom = -21.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "WIND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WindArrow" type="Sprite2D" parent="WindGauge" unique_id=1988079654]
+texture_filter = 1
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("9_hyxti")
+
+[connection signal="pressed" from="HitButton" to="." method="_on_hit_button_pressed"]

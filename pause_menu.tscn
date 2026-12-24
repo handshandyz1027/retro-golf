@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d4n32wduqwmhw"]
+
+[ext_resource type="Script" uid="uid://w8m2j3kfbsmv" path="res://Scripts/pause_menu.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://bmtip257nb4xe" path="res://Assets/Sounds/error_005.wav" id="2_nwcfo"]
+[ext_resource type="AudioStream" uid="uid://cfnowfchxyrdd" path="res://Assets/Sounds/back_002.wav" id="3_05uyy"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=447101436]
+process_mode = 3
+layer = 50
+script = ExtResource("1")
+
+[node name="PauseOpenSound" type="AudioStreamPlayer" parent="." unique_id=142212569]
+stream = ExtResource("2_nwcfo")
+volume_db = -7.0
+
+[node name="QuitButtonSound" type="AudioStreamPlayer" parent="." unique_id=1643135120]
+stream = ExtResource("3_05uyy")
+volume_db = -7.0

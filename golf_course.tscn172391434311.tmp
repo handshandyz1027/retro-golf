@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://dd7bmsf5n6tiw"]
+
+[ext_resource type="Script" uid="uid://bbgl4t3ebso72" path="res://Scripts/golf_course.gd" id="1_0a2o2"]
+[ext_resource type="Script" uid="uid://c5ao7fdwxrjv6" path="res://Scripts/course_graphics.gd" id="1_1vygk"]
+[ext_resource type="Script" uid="uid://cxrcphb0g4fx" path="res://Scripts/golf_ball.gd" id="2_brco3"]
+[ext_resource type="Script" uid="uid://cly2k7dtkb3vt" path="res://Scripts/aim_system.gd" id="3_xn2mi"]
+[ext_resource type="Texture2D" uid="uid://ccivo5e7usuxi" path="res://Assets/Sprites/FORE_ball_frame_01.png" id="4_6jk8j"]
+[ext_resource type="Script" uid="uid://cjb7q68kxgkkf" path="res://Scripts/shot_meters.gd" id="4_50l04"]
+[ext_resource type="Texture2D" uid="uid://c4udhcb87tlp7" path="res://Assets/Sprites/FORE_ball_frame_02.png" id="5_elpfr"]
+[ext_resource type="Texture2D" uid="uid://bk7yhsy7vfxn8" path="res://Assets/Sprites/FORE_ball_frame_03.png" id="6_4eigk"]
+[ext_resource type="PackedScene" uid="uid://de0otx0dcythx" path="res://hit_button.tscn" id="7_57pwf"]
+[ext_resource type="Texture2D" uid="uid://bn6apgxguh88n" path="res://Assets/Sprites/FORE_ball_frame_04.png" id="7_bsq41"]
+[ext_resource type="Script" uid="uid://bvbn4ybncgrxl" path="res://wind_gauge.gd" id="8_flye8"]
+[ext_resource type="Texture2D" uid="uid://d3limu2q7i185" path="res://Assets/Sprites/FORE_ball_frame_05.png" id="8_s42er"]
+[ext_resource type="Texture2D" uid="uid://dgoo4uq157kip" path="res://Assets/wind_gauge_background.png" id="9_32g5o"]
+[ext_resource type="Texture2D" uid="uid://7265tbs0r3g2" path="res://Assets/Sprites/FORE_ball_frame_06.png" id="9_hs6ri"]
+[ext_resource type="Texture2D" uid="uid://dkbgacifustce" path="res://Assets/Pixel Art Right Arrow with Black Outline.png" id="10_iu513"]
+[ext_resource type="Script" uid="uid://banktvus6luq0" path="res://Scripts/scorecard_popup.gd" id="10_t8pvp"]
+[ext_resource type="FontFile" uid="uid://p81ctwgvolhv" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="11_i35ig"]
+[ext_resource type="AudioStream" uid="uid://dt1o7vsapt76x" path="res://Assets/Sounds/balldrop.wav" id="11_uvivy"]
+[ext_resource type="AudioStream" uid="uid://co1ckata743ue" path="res://Assets/Sounds/sandtrap2.mp3" id="12_uvivy"]
+[ext_resource type="AudioStream" uid="uid://b1s5b1f8bkdmk" path="res://Assets/Sounds/bunkershot.mp3" id="13_h1b01"]
+[ext_resource type="AudioStream" uid="uid://dqx37rpv1iws1" path="res://Assets/Sounds/waterdrop1.mp3" id="14_g08d2"]
+[ext_resource type="AudioStream" uid="uid://djum4ttd52r6h" path="res://Assets/Sounds/Golf Swing2.mp3" id="15_l8u6q"]
+[ext_resource type="AudioStream" uid="uid://bt8xd2dvkyygd" path="res://Assets/Sounds/putt1.mp3" id="16_3ry51"]
+[ext_resource type="AudioStream" uid="uid://dybittpcvxrwc" path="res://Assets/Sounds/rough2.mp3" id="17_b3rq5"]
+[ext_resource type="AudioStream" uid="uid://cq24ab6xwthau" path="res://Assets/Sounds/ballin cup.mp3" id="17_ea401"]
+[ext_resource type="Texture2D" uid="uid://c8hsnon74qmok" path="res://Assets/Course Buttons/ChatGPT Image Nov 6, 2026, 12_16_16 AM-1.png" id="20_sr7rh"]
+[ext_resource type="Texture2D" uid="uid://winaiudmpfoi" path="res://Assets/MenuButtons/fore_pause_assets/pause_panel.png" id="21_blapq"]
+[ext_resource type="Texture2D" uid="uid://cij7mmy4enxeq" path="res://Assets/Course Buttons/ChatGPT Image Nov 6, 2026, 12_16_18 AM-2.png" id="21_gf4hb"]
+[ext_resource type="Texture2D" uid="uid://6m4xxrrxnndo" path="res://Assets/MenuButtons/fore_pause_assets/resume_normal.png" id="22_7pcc6"]
+[ext_resource type="Texture2D" uid="uid://b17lwhehu7tfg" path="res://Assets/MenuButtons/fore_pause_assets/resume_pressed.png" id="23_32g5o"]
+[ext_resource type="Texture2D" uid="uid://dnxvg6anwecgb" path="res://Assets/MenuButtons/fore_pause_assets/settings_normal.png" id="24_iu513"]
+[ext_resource type="Texture2D" uid="uid://dp4t5fthstatq" path="res://Assets/MenuButtons/fore_pause_assets/settings_pressed.png" id="25_i35ig"]
+[ext_resource type="Texture2D" uid="uid://bb3vofkx68guj" path="res://Assets/MenuButtons/fore_pause_assets/main_menu_normal.png" id="26_sr7rh"]
+[ext_resource type="Texture2D" uid="uid://c5qremrj1bipc" path="res://Assets/MenuButtons/fore_pause_assets/main_menu_pressed.png" id="27_gf4hb"]
+[ext_resource type="AudioStream" uid="uid://d0x3j31evkv3c" path="res://Assets/Sounds/error_008.wav" id="28_7pcc6"]
+[ext_resource type="Texture2D" uid="uid://s50wxlew6f4r" path="res://Assets/Course Buttons/ChatGPT Image Nov 6, 2026, 12_16_19 AM-3.png" id="30_dia4c"]
+[ext_resource type="Texture2D" uid="uid://b3e83hqcvhr6n" path="res://Assets/Course Buttons/Retro To Pin HUD Panel.png" id="30_i35ig"]
+[ext_resource type="Texture2D" uid="uid://4mu2813lutas" path="res://Assets/Course Buttons/ChatGPT Image Nov 6, 2026, 12_16_20 AM-4.png" id="31_v54dl"]
+[ext_resource type="AudioStream" uid="uid://dk8e0rrgdxhcn" path="res://Assets/Sounds/bong_001.wav" id="39_elpfr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+resource_name = "spin"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6jk8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_elpfr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4eigk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bsq41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s42er")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hs6ri")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 3.0
+}]
+
+[sub_resource type="FontVariation" id="FontVariation_iu513"]
+base_font = ExtResource("11_i35ig")
+spacing_glyph = -3
+
+[node name="GolfCourse" type="Node2D" unique_id=640786410]
+script = ExtResource("1_0a2o2")
+green_center = Vector2(165, 130)
+green_radius = 60.0
+hole_par = 5
+
+[node name="CourseGraphics" type="Node2D" parent="." unique_id=1025953843]
+script = ExtResource("1_1vygk")
+
+[node name="GolfBall" type="Node2D" parent="." unique_id=174360805]
+script = ExtResource("2_brco3")
+
+[node name="BallSprite" type="AnimatedSprite2D" parent="GolfBall" unique_id=1671690605]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_13qdw")
+animation = &"spin"
+
+[node name="AimSystem" type="Node2D" parent="." unique_id=201012899]
+script = ExtResource("3_xn2mi")
+
+[node name="ShotUI" type="CanvasLayer" parent="." unique_id=1770910723]
+
+[node name="ShotMeters" type="Control" parent="ShotUI" unique_id=2112619934]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_50l04")
+metadata/_edit_use_anchors_ = true
+
+[node name="ShotResultLabel" type="Label" parent="ShotUI" unique_id=1277931319]
+visible = false
+offset_left = 30.0
+offset_top = 245.0
+offset_right = 330.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 26
+text = "FLUSHED IT!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitButton" parent="." unique_id=1272075118 instance=ExtResource("7_57pwf")]
+offset_left = 280.0
+offset_top = 540.0
+offset_right = 344.0
+offset_bottom = 604.0
+ignore_texture_size = true
+
+[node name="PenaltyUI" type="CanvasLayer" parent="." unique_id=930696618]
+
+[node name="PenaltyLabel" type="Label" parent="PenaltyUI" unique_id=1586598550]
+visible = false
+offset_left = 40.0
+offset_top = 265.0
+offset_right = 320.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreUI" type="CanvasLayer" parent="." unique_id=1782354076]
+
+[node name="ScoreLabel" type="Label" parent="ScoreUI" unique_id=988880457]
+visible = false
+offset_left = 19.0
+offset_top = 49.0
+offset_right = 99.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(1, 0.8392157, 0.3529412, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="WindGauge" type="Node2D" parent="." unique_id=1205459360]
+position = Vector2(353.00003, 5)
+scale = Vector2(0.960005, 1.0056373)
+script = ExtResource("8_flye8")
+wind_speed_mph = 20.0
+wind_direction_degrees = 0.0
+
+[node name="WindBackground" type="Sprite2D" parent="WindGauge" unique_id=949476964]
+position = Vector2(-32.00049, 75.61517)
+scale = Vector2(0.06327802, 0.06429904)
+texture = ExtResource("9_32g5o")
+
+[node name="WindArrow" type="Sprite2D" parent="WindGauge" unique_id=1988079654]
+texture_filter = 1
+position = Vector2(-32.613037, 75.73828)
+rotation = 1.6873944
+scale = Vector2(0.016, 0.017)
+texture = ExtResource("10_iu513")
+
+[node name="WindLabel" type="Label" parent="WindGauge" unique_id=1787111129]
+offset_left = -57.0
+offset_top = 90.0
+offset_right = 15.0
+offset_bottom = 104.0
+scale = Vector2(0.7, 0.7)
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_iu513")
+theme_override_font_sizes/font_size = 13
+text = "16 MPH"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ScorecardPopup" type="CanvasLayer" parent="." unique_id=1639590335]
+script = ExtResource("10_t8pvp")
+
+[node name="GrassLandingSound" type="AudioStreamPlayer" parent="." unique_id=115016083]
+stream = ExtResource("11_uvivy")
+
+[node name="BunkerLandingSound" type="AudioStreamPlayer" parent="." unique_id=2130908170]
+stream = ExtResource("12_uvivy")
+
+[node name="BunkerShot" type="AudioStreamPlayer" parent="." unique_id=1001166884]
+stream = ExtResource("13_h1b01")
+
+[node name="WaterSound" type="AudioStreamPlayer" parent="." unique_id=1277114489]
+stream = ExtResource("14_g08d2")
+
+[node name="ClubStrikeSound" type="AudioStreamPlayer" parent="." unique_id=68732730]
+stream = ExtResource("15_l8u6q")
+
+[node name="PuttingStrokeSound" type="AudioStreamPlayer" parent="." unique_id=1947760711]
+stream = ExtResource("16_3ry51")
+
+[node name="RoughSound" type="AudioStreamPlayer" parent="." unique_id=2041648372]
+stream = ExtResource("17_b3rq5")
+
+[node name="CupSound" type="AudioStreamPlayer" parent="." unique_id=1290296767]
+stream = ExtResource("17_ea401")
+
+[node name="GameHUD" type="CanvasLayer" parent="." unique_id=1334719793]
+
+[node name="MenuButton" type="TextureButton" parent="GameHUD" unique_id=766253548]
+anchors_preset = -1
+anchor_left = 0.9722222
+anchor_top = 0.0015625
+anchor_right = 1.0194445
+anchor_bottom = 0.01875
+offset_left = -89.0
+offset_top = -4.0
+offset_right = -4.0
+offset_bottom = 36.0
+grow_horizontal = 0
+texture_normal = ExtResource("20_sr7rh")
+texture_pressed = ExtResource("21_gf4hb")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="PauseOverlay" type="Control" parent="GameHUD" unique_id=1062619342]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 360.0
+offset_bottom = 640.0
+
+[node name="DimBackground" type="ColorRect" parent="GameHUD/PauseOverlay" unique_id=2032046800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02745098, 0.105882354, 0.047058824, 0.7019608)
+
+[node name="PausePanel" type="TextureRect" parent="GameHUD/PauseOverlay" unique_id=156729130]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 100.0
+offset_right = 325.0
+offset_bottom = 540.0
+texture = ExtResource("21_blapq")
+expand_mode = 1
+
+[node name="ResumeButton" type="TextureButton" parent="GameHUD/PauseOverlay/PausePanel" unique_id=1125805984]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 123.0
+offset_right = 252.0
+offset_bottom = 184.0
+texture_normal = ExtResource("22_7pcc6")
+texture_pressed = ExtResource("23_32g5o")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsButton" type="TextureButton" parent="GameHUD/PauseOverlay/PausePanel" unique_id=2112252902]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 189.0
+offset_right = 252.0
+offset_bottom = 257.0
+texture_normal = ExtResource("24_iu513")
+texture_pressed = ExtResource("25_i35ig")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MainMenuButton" type="TextureButton" parent="GameHUD/PauseOverlay/PausePanel" unique_id=987215153]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 260.0
+offset_right = 255.0
+offset_bottom = 329.0
+texture_normal = ExtResource("26_sr7rh")
+texture_pressed = ExtResource("27_gf4hb")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DistanceToPin" type="TextureRect" parent="GameHUD" unique_id=1218049282]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -87.0
+offset_right = 87.0
+offset_bottom = 61.0
+grow_horizontal = 2
+texture = ExtResource("30_i35ig")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="YardageLabel" type="Label" parent="GameHUD/DistanceToPin" unique_id=1068376577]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 34.0
+offset_right = 128.0
+offset_bottom = 57.0
+theme_override_fonts/font = ExtResource("11_i35ig")
+theme_override_font_sizes/font_size = 12
+text = "417 YDS"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoreButton" type="TextureButton" parent="GameHUD" unique_id=1212963065]
+texture_filter = 1
+anchors_preset = -1
+anchor_right = 0.011111111
+anchor_bottom = 0.0046875
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 92.0
+offset_bottom = 40.0
+texture_normal = ExtResource("30_dia4c")
+texture_pressed = ExtResource("31_v54dl")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="OutOfBoundsSound" type="AudioStreamPlayer" parent="." unique_id=1777360484]
+stream = ExtResource("28_7pcc6")
+
+[node name="HitButtonSound" type="AudioStreamPlayer" parent="." unique_id=1805464614]
+stream = ExtResource("39_elpfr")
+
+[connection signal="pressed" from="HitButton" to="." method="_on_hit_button_pressed"]
+[connection signal="pressed" from="GameHUD/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="GameHUD/PauseOverlay/PausePanel/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="GameHUD/PauseOverlay/PausePanel/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="GameHUD/PauseOverlay/PausePanel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="GameHUD/ScoreButton" to="ScorecardPopup" method="toggle_scorecard"]
